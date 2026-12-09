@@ -95,11 +95,18 @@ The frontend sends a `Settings` message after connecting:
   "type": "Settings",
   "audio": {
     "input": { "encoding": "linear16", "sample_rate": 16000 },
-    "output": { "encoding": "linear16", "sample_rate": 16000 }
+    "output": { "encoding": "linear16", "sample_rate": 24000 }
   },
   "agent": {
-    "listen": { "provider": { "type": "deepgram", "model": "nova-3" } },
-    "speak": { "provider": { "type": "deepgram", "model": "aura-2-thalia-en" } },
+    "listen": {
+      "provider": {
+        "type": "deepgram",
+        "version": "v2",
+        "model": "flux-general-multi",
+        "language_hints": ["en", "es"]
+      }
+    },
+    "speak": { "provider": { "type": "deepgram", "model": "aura-2-carina-es" } },
     "think": {
       "provider": { "type": "open_ai", "model": "gpt-4o-mini" },
       "prompt": "You are a helpful assistant."
@@ -112,7 +119,7 @@ The frontend sends a `Settings` message after connecting:
 
 | Component | Field | Options | Effect |
 |-----------|-------|---------|--------|
-| **Listen** (STT) | `agent.listen.provider.model` | `nova-3`, `nova-2` | Speech recognition model |
+| **Listen** (STT) | `agent.listen.provider.model` | `flux-general-multi`, `flux-general-en`, `nova-3`, `nova-2` | Speech recognition model |
 | **Speak** (TTS) | `agent.speak.provider.model` | Any `aura-*` voice | Agent's voice |
 | **Think** (LLM) | `agent.think.provider.type` | `open_ai`, `anthropic` | LLM provider |
 | **Think** (LLM) | `agent.think.provider.model` | `gpt-4o-mini`, `gpt-4o`, etc. | LLM model |
